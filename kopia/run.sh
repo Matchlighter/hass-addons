@@ -5,12 +5,15 @@ OPTIONS_FILE=/data/options.json
 
 SERVER_USERNAME=$(jq --raw-output '.server_username // "kopia"' "$OPTIONS_FILE")
 SERVER_PASSWORD=$(jq --raw-output '.server_password // ""' "$OPTIONS_FILE")
+REPO_PASSWORD=$(jq --raw-output '.repository_password // ""' "$OPTIONS_FILE")
 ENABLE_ACTIONS=$(jq --raw-output '.enable_actions // false' "$OPTIONS_FILE")
 
 # Persistent directories inside the addon's data volume
 mkdir -p /data/kopia/logs
 
 echo "[Info] Starting Kopia server on 127.0.0.1:51516 ..."
+
+export KOPIA_PASSWORD="$REPO_PASSWORD"
 
 AUTH_ARGS=(
     --server-username="${SERVER_USERNAME}"
@@ -37,6 +40,7 @@ echo "[Info] Kopia server PID: $KOPIA_PID"
 # Wait for Kopia to be ready
 sleep 2
 
+# TODO This doesn't actually work due to kopia sending assets as absolute paths
 echo "[Info] Starting HTTP basic auth proxy on 0.0.0.0:51516 -> 127.0.0.1:51515"
 
 # Start the auth proxy on port 51516

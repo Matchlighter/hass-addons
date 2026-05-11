@@ -1,5 +1,5 @@
 name: Kopia Backup
-version: "0.1.0"
+version: "0.1.5"
 slug: kopia
 description: Fast and secure open-source backup/restore tool
 url: "https://kopia.io"
@@ -10,8 +10,8 @@ arch:
 startup: services
 boot: auto
 init: false
-ingress: true
-ingress_port: 51516
+#! ingress: true
+#! ingress_port: 51516
 services:
   - mysql:want
 ports:
@@ -21,15 +21,19 @@ ports_description:
 panel_icon: mdi:backup-restore
 options:
   server_username: "kopia"
-  server_password: ""
   enable_actions: false
+  server_password: ""
+  repository_password: ""
 schema:
   server_username: str
   server_password: str
+  repository_password: str
   enable_actions: bool
 map:
   - homeassistant_config
-  - addon_config
+  - type: addon_config
+    path: /kopia_config
+    read_only: false
   - ssl
   - addons
   - backup

@@ -11,13 +11,13 @@ startup: services
 boot: auto
 init: false
 ingress: true
-ingress_port: 51515
+ingress_port: 51516
 services:
-  - postgresql:want
-#! ports:
-#!   51515/tcp: 51515
-#! ports_description:
-#!   51515/tcp: Kopia Web UI
+  - mysql:want
+ports:
+  51515/tcp: 51515
+ports_description:
+  51515/tcp: Kopia Web UI
 panel_icon: mdi:backup-restore
 options:
   server_username: "kopia"
@@ -25,7 +25,7 @@ options:
   enable_actions: false
 schema:
   server_username: str
-  server_password: str?
+  server_password: str
   enable_actions: bool
 map:
   - homeassistant_config

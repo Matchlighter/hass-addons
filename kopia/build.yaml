@@ -1,0 +1,4 @@
+build_from:
+  aarch64: kopia/kopia:latest
+  amd64: kopia/kopia:latest
+  armv7: kopia/kopia:latest
